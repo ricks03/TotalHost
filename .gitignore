@@ -1,2 +1,15 @@
 # Real config holds DB_PASSWORD / secret_key; only config.base.pl is tracked
 config.pl
+
+# Server-side downloads, not tracked in the repo
+/Strategy/
+/chromejs/
+/chrometheme/
+/downloads/graphs/
+/downloads/movies/
+/images/1/
+/images/pre-trans.bak/
+/downloads/thclient-readme.txt
+/downloads/thclient.conf.example
+/downloads/thclient.exe
+/downloads/thclient.pl
