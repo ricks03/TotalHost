@@ -2339,7 +2339,7 @@ sub process_game_launch {
       # Create the initial List file(s)
       &updateList($GameFile, 1);   
       # Generate merged files if this is a team game
-      if ($GameValues{'Teams'}) { &MergeFiles($GameFile); }   
+      if ($mergeFiles && $GameValues{'Teams'}) { &MergeFiles($GameFile); }   
       # There's no need to clean the initial .m files, because there's no other player data included for the CA. 
       # set the game status to paused and send email 
 			#&process_game_status($GameFile, $session->param("userlogin"), 'Launched', $userlogin); 
@@ -4647,7 +4647,7 @@ sub process_forcegen {
 		&GenerateTurn($NumberofTurns, $GameFile); 
     &cleanFiles($GameFile, $GameValues{'Sanitize'}); # Clean files if that's enabled
     &updateList($GameFile, $GameValues{'Exploit'});  # update List files for exploit detection
-    if ($GameValues{'Teams'}) { &MergeFiles($GameFile); }  # Merge .m files for teams
+    if ($mergeFiles && $GameValues{'Teams'}) { &MergeFiles($GameFile); }  # Merge .m files for teams
 
 		print "<P>$NumberofTurns turn(s) force generated for: $GameValues{'GameName'}\n";
 		&UpdateLastTurn($db, time(), $GameFile); # update the last gen date. 

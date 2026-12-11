@@ -419,7 +419,7 @@ sub CheckandUpdate {
         }
         sleep 2; # Give a moment if a turn is generated.
         
-        if ($mergeFiles && $GameData[$LoopPosition]{'Teams'}) { &MergeFiles($GameData[$LoopPosition]{'GameFile'}); }
+        #if ($mergeFiles && $GameData[$LoopPosition]{'Teams'}) { &MergeFiles($GameData[$LoopPosition]{'GameFile'}); }
         
         # Decrement the delay if we ended up generating due to As Available.
         if ($GameData[$LoopPosition]{'AsAvailable'} == 1 && $GameData[$LoopPosition]{'DelayCount'} > 0) {
@@ -440,6 +440,7 @@ sub CheckandUpdate {
 #         &updateList($GameData[$LoopPosition]{'GameFile'}, 1); # update List files for exploit detection
         &updateList($GameData[$LoopPosition]{'GameFile'}, $GameData[$LoopPosition]{'Exploit'}); # update List files for exploit detection if selected
         &cleanFiles($GameData[$LoopPosition]{'GameFile'}, $GameData[$LoopPosition]{'Sanitize'}); # Clean the .m files of player information if selected
+        if ($mergeFiles && $GameData[$LoopPosition]{'Teams'}) { &MergeFiles($GameData[$LoopPosition]{'GameFile'}); }
         if ($GameData[$LoopPosition]{'PublicMessages'}) { &publicMessages($GameData[$LoopPosition]{'GameFile'})}; # create public .messages file
         &Make_CHK($GameData[$LoopPosition]{'GameFile'}); # Update the .chk file so it's current for the new turn, $TurnReady=True
 
