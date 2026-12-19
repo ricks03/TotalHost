@@ -1784,7 +1784,10 @@ sub show_game {
             # Check to see if the player has any uploaded races
             if (my $sth = &DB_Call($db,$sql,$userlogin)) { 
     					while (my $row = $sth->fetchrow_hashref()) { 
-                %RaceValues = %{$row};  
+                %RaceValues = %{$row}; 
+                # Only offer races from the game's Stars! version
+                my (undef, undef, $RaceVersion) = &starstat("$Dir_Races/$RaceValues{'User_File'}/$RaceValues{'RaceFile'}");
+                next unless $RaceVersion eq ($GameValues{'GameVersion'} || '2.6jrc4');
                 $races_exist++;
                 if ($races_exist == 1 ) { # only the first line
         				  print "<P>Select from my Available Races:\n";
@@ -1798,7 +1801,7 @@ sub show_game {
     				  # Join the game
   				    print qq|</SELECT>\n|;
   				    print qq|<BUTTON $user_style type="submit" name="cp" value="Join Game" | . &button_help("JoinGame") . qq|>Join Game</BUTTON>\n|;
-            } else { print "<h3><font color=red>You cannot join a game without a race in your Profile. Would you like to <a href=\"/scripts/page.pl?lp=profile_race&cp=upload_race&rp=my_races\">upload one</a>?</font></h3>\n"; } 
+            } else { print "<h3><font color=red>You cannot join a game without a Stars! $GameValues{'GameVersion'} race in your Profile. Would you like to <a href=\"/scripts/page.pl?lp=profile_race&cp=upload_race&rp=my_races\">upload one</a>?</font></h3>\n"; } 
     			} 
           print "$formSuffix\n";
     		} else { print "<P>You can sign up only once. Host did not permit duplicate players.\n"; }
@@ -4017,7 +4020,7 @@ sub process_join_game {
         &DB_Close($db);
         return;
       }
-       # The race file must be from the same Stars! version as the game
+      # The race file must be from the same Stars! version as the game
       my $GameVersion = $GameValues{'GameVersion'} || '2.6jrc4';
       my $RacePath = "$Dir_Races/$RaceValues{'User_File'}/$RaceValues{'RaceFile'}";
       my (undef, undef, $RaceVersion) = &starstat($RacePath);
