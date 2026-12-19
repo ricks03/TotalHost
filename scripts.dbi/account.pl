@@ -227,7 +227,9 @@ sub send_activation {
   my $hash = $passhash . $secret_key;
   my $tmphash = sha1_hex($hash);
   $Subject = $mail_prefix . 'Account Creation';
-  $Message = "\n\nA request was submitted to create an account $User_Login.\n";
+  $Message = "\n\nA request was submitted to create an account:\n";
+  $Message .= "User ID: $User_Login\n";
+  $Message .= "Email: $User_Email\n\n";
   $Message .= "To activate your account, select the link below:\n";
   $Message .= $WWW_HomePage . $WWW_Scripts . '/account.pl?action=activate_user&user=' . $User_Login . '&new=' . $tmphash;
   $smtp = &Mail_Open;
