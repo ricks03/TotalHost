@@ -4017,6 +4017,18 @@ sub process_join_game {
         &DB_Close($db);
         return;
       }
+       # The race file must be from the same Stars! version as the game
+      my $GameVersion = $GameValues{'GameVersion'} || '2.6jrc4';
+      my $RacePath = "$Dir_Races/$RaceValues{'User_File'}/$RaceValues{'RaceFile'}";
+      my (undef, undef, $RaceVersion) = &starstat($RacePath);
+      unless ($RaceVersion && $RaceVersion eq $GameVersion) {
+        my $shown = $RaceVersion || 'unknown';
+        print "<P><font color=red>Your race $RaceValues{'RaceName'} is a Stars! $shown race, but this game uses Stars! $GameVersion.</font>\n";
+        &LogOut(50, "$userlogin failed to join $GameFile: race $RacePath is version $shown, game is $GameVersion", $ErrorLog);
+        &DB_Close($db);
+        return;
+      }
+
       $sql = qq|INSERT INTO GameUsers (GameName, GameFile, RaceFile, RaceID, User_Login, DelaysLeft, PlayerID, PlayerStatus, JoinDate) VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?);|;
       my @bind_values = (
         $GameValues{'GameName'},
