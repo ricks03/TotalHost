@@ -153,6 +153,7 @@ if ($in{'cp'} eq 'login_page') { &login_page;
 } elsif ($in{'cp'} eq 'termsofuse') { &show_html("$Dir_WWWRoot/terms_of_use.html"); 
 } elsif ($in{'cp'} eq 'install') { &show_html("$Dir_WWWRoot/THInstall.htm"); 
 } elsif ($in{'cp'} eq 'started') { &show_html("$Dir_WWWRoot/THStarted.htm"); 
+} elsif ($in{'cp'} eq 'stars26k') { &show_html("$Dir_WWWRoot/THStars26k.htm");
 } elsif ($in{'cp'} eq 'starsfiles') { &show_html("$Dir_WWWRoot/THStarsFiles.htm"); 
 } elsif ($in{'cp'} eq 'notes') { &show_notes; 
 #} elsif ($in{'cp'} eq 'ssg') { &show_html("$Dir_WWWRoot/SSG/SSG.HTM"); 

@@ -2774,7 +2774,7 @@ sub edit_game {
   
   print qq|		<TD>Game Version:</TD>\n|;
 	if ($type eq 'create') {
-	  print qq|<td><SELECT name=\"GameVersion\">|;
+    print qq|<td><SELECT name=\"GameVersion\" onFocus="Help( 'GameVersion' )" onMouseOver="Help( \'GameVersion\' )" onMouseOut="Help( \'blank\' )">|;
 		print qq|<OPTION value="2.6jrc4" SELECTED>2.6jrc4</OPTION>\n|;
 		print qq|<OPTION value="2.6k">2.6k</OPTION>\n|;
 	  print qq|</SELECT></td>|;
