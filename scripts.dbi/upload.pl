@@ -591,7 +591,7 @@ sub ValidateFileUpload {
       
       # some additional varification
      if (scalar(@extracted_files) < 3 || scalar(@extracted_files) > 18) {
-        $err .= 'Invalid number of files in zip (must be between 3 and 18). ';
+        $err .= 'Invalid number of files in zip (must be one .xy, one .hst, and 1-16 .m files). ';
         $all_files_valid = 0;
       }
     }

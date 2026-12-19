@@ -328,7 +328,8 @@ if ($in{'cp'} eq 'edit_profile') {
   if ($in{'GameFile'}) { $GameFile = $in{'GameFile'}  }
   else { $GameFile = &update_game();} # Modified to always create a random game file
   print "<h2>Upload a Game Zip File for $in{'GameName'} ($GameFile)</h2>\n";
-  print "<P>You can upload a .zip file from a pre-created game to be hosted on TotalHost. This file must include the .xy, .hst, all associated .m files, and no OTHER FILES OR DIRECTORIES.</P>\n";	
+  print "<P>You can upload a .zip file from a pre-created game to be hosted on TotalHost. This file must include the .xy, .hst, all associated .m files, and no OTHER FILES OR DIRECTORIES.</P>\n";
+  print "<P>After the upload you are the host and every human player. Use <B>Replace Player</B> to assign each player to a TotalHost user. AI players can't be changed.</P>\n";	
   &show_upload ($in{'GameName'},$GameFile,1); 
 	print "</td>";
 } elsif ($in{'cp'} eq 'create_game_size') { 
