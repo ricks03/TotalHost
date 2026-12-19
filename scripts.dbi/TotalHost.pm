@@ -238,7 +238,16 @@ sub MailAttach {
 	   Path => $Path,
 	   Disposition => 'attachment'
 	) or &LogOut(0,"MailAttach: Error adding $Path: $!",$ErrorLog);
-
+  
+  ### Add the merged team .m file, if there is one
+  my $MergedPath = $Path . '.merged';
+  if (-f $MergedPath) {
+    $msg->attach (
+      Type => 'binary',
+      Path => $MergedPath,
+      Disposition => 'attachment'
+    ) or &LogOut(0,"MailAttach: Error adding $MergedPath: $!",$ErrorLog);
+  }
 	### Add the .xy file for the first turn
   if ($Turn eq '2400') { 
     $Path = $Dir_Games . '/' . $GameFile . '/' . $GameFile . '.xy';
