@@ -6,6 +6,7 @@
 <P>Every player in a game must use that game's version. Turn files are checked, and a mismatch is rejected with the "Wrong Stars! version" error.
 <P>The host chooses the version (2.6jrc4 or 2.6k) when creating the game, and it cannot be changed afterwards. An uploaded zip game takes the version of its files; all files in the zip must be from the same version.
 <P>2.6k fixes the known exploits and file leaks, so TH Exploit Detection and Sanitize are disabled for 2.6k games.
+<P>Stars! keeps its settings in stars.ini in C:\Windows. It dates from before Windows had admin permissions, so when you run 2.6k as a normal user it can't write that file, and your settings (default password, backups, reports, etc.) aren't saved. To fix it, either create or move the stars.ini file to the same folder as Stars! 2.6k, or create C:\Windows\stars.ini once as an administrator and give your user account permission to change it. See <a href="/scripts/index.pl?lp=home&cp=install">Basic Stars! Setup</a> for the settings it holds.
 <P>Download: <a href="https://wiki.starsautohost.org/files/stars26k.zip">Stars! 2.6k for Windows x64 (.zip)</a>. It doesn't need installing: unzip it and run it.
 </body>
 </html>

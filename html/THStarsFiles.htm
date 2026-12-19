@@ -155,8 +155,8 @@ If you have included newreports=1 in the [Misc] section of your stars.ini, gamen
 </dd>
 
 
-<h2>Ini file -- stars.ini (in the Windows directory)</h2>
-<dl>The stars.ini is located in the c:\windows directory or wherever else you installed windows to (c:\win95 etc) and contains the non game-specific settings for Stars!, and a hashed record of your game's serial number and machine configuration. If stars.ini is missing or the serial number/machine config do not match you will see the enter serial code dialog when you run stars.exe. For Stars! to remember these settings the user needs to have write access to the c:\windows directory(admin rights or access specifically granted by an admin), however stars will run quite happily without the stars.ini file ever existing - it will just ask you for your serial code every time and won't remember any of your settings.
+<h2 id="ini">Ini file -- stars.ini (in the Windows directory)</h2>
+<p>The stars.ini is located in the c:\windows directory or wherever else you installed windows to (c:\win95 etc) and contains the non game-specific settings for Stars!, and a hashed record of your game's serial number and machine configuration. If stars.ini is missing or the serial number/machine config do not match you will see the enter serial code dialog when you run stars.exe. For Stars! to remember these settings the user needs to have write access to the c:\windows directory(admin rights or access specifically granted by an admin), however stars will run quite happily without the stars.ini file ever existing - it will just ask you for your serial code every time and won't remember any of your settings.
 </p><p>The following settings are stored in stars.ini:
 </p>
 <ul><li>window layout</li>
@@ -247,6 +247,8 @@ Russian:
 </p>
 <h3>When the ini file is Written</h3>
 <p>The stars.ini file is written the first time you play Stars and save a game. If you start Stars! and exit from the splash screen without saving a game, the file isn't written. You can delete this file, if you find a need. This will cause Stars! to ask for your registration number again, however. An absent ini file is just one of the conditions that triggers <a href="https://wiki.starsautohost.org/wiki/Copy_Protection" title="Copy Protection">Stars! copy protection</a>.</p>
+<p><b>Stars! 2.6k</b>: If you run 2.6k as a normal user it can't write C:\Windows\stars.ini, and your settings aren't saved. See  <a href="/scripts/index.pl?lp=home&cp=stars26k">Using Stars! 2.6k</a> for more details. 
+
 
 </body>
 </html>
