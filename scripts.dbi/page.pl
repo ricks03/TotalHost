@@ -3081,6 +3081,14 @@ sub delete_game {
 
     print qq|<P>Game \"$GameValues{'GameName'}\" Deleted!</H1>|;
     &LogOut(0,"$GameValues{'GameName'}, $GameValues{'GameFile'} Deleted by $userlogin",$LogFile);
+    # Email the site host that a game has been deleted
+    $Subject = $mail_prefix . 'Game Deletion: ' . $GameValues{'GameFile'};
+    $Message = "\n\nA game has been deleted: $GameValues{'GameName'} ($GameValues{'GameFile'})\n";
+    $Message .= "Host: $GameValues{'HostName'}\n";
+    $Message .= "Deleted by: $userlogin\n";
+    $smtp = &Mail_Open;
+    &Mail_Send($smtp, $mail_from, $mail_from, $Subject, $Message); # notify site host
+    &Mail_Close($smtp);
   } else { 
     print "<P>Failed to delete $GameFile, $GameValues{'GameName'}, $GameValues{'GameFile'} for $userlogin\n";
     &LogOut(0,"$GameValues{'GameName'}, $GameValues{'GameFile'} FAILED TO DELETE by $userlogin",$ErrorLog);
@@ -3355,12 +3363,13 @@ sub update_game {
 
 		if (my $sth = &DB_Call($db,$sql,@bind_params)) { #if (my $sth = &DB_Call($db,$sql)) {
      $sth->finish(); 
-      # Email the site host that a game has been created
-      $Subject = $mail_prefix . 'Game Creation: ' . $in{'GameFile'};
-      $Message = "\n\nA game has been created: $in{'GameName'} ($in{'GameFile'})\n";
-      $smtp = &Mail_Open;
-      &Mail_Send($smtp, $mail_from, $mail_from, $Subject, $Message); # notify site host
-      &Mail_Close($smtp); 
+     # Email the site host that a game has been created
+     my $zip_start = ($in{'cp'} eq 'Upload Zip') ? ' (zip upload started)' : '';
+     $Subject = $mail_prefix . 'Game Creation: ' . $in{'GameFile'} . $zip_start;
+     $Message = "\n\nA game has been created: $in{'GameName'} ($in{'GameFile'})$zip_start\n";
+     $smtp = &Mail_Open;
+     &Mail_Send($smtp, $mail_from, $mail_from, $Subject, $Message); # notify site host
+     &Mail_Close($smtp); 
     } 
 		else { 
       print "Create failed. Did you forget to provide a Game Name? Does the game already exist?\n"; 
