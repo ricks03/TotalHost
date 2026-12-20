@@ -1,11 +1,12 @@
 #!/usr/bin/perl
 # StarsMerge.pl
 # Merges two Stars! .m or .h files (different players, same turn)
-# Will read only the most recent turn in a multi-turn .m file
+# Will read only the most recent turn in a multi-turn .m file, except for messages
 #
 # Version History
 # 250206  Version 1.0
 # 250215  Version 2.0 - Complete rewrite: two-pass merge using decryptA/decryptB
+# 261220  Version 2.1 - Merges player messages (Block 40) from P2, skipping duplicates and P1's own
 #
 #     Copyright (C) 2025 Rick Steeves
 # 
@@ -56,7 +57,7 @@ my $outFile = $ARGV[2]; # Output merged file
 if (!$ARGV[0]) {
   print "\n\nStarsMerge - Merge two Stars! player .M or .H files\n";
   print "Combines data from two different player files from the same turn.\n";
-  print ".M files: Merges planets, fleets, designs, objects, scores.\n";
+  print ".M files: Merges planets, fleets, designs, objects, scores, player messages.\n";
   print ".H files: Merges players, planets, designs, scores.\n";
   print "Player 1's data takes priority, EXCEPT when Player 2 has full blocks\n";
   print "vs partial blocks (e.g., FleetBlock vs PartialFleetBlock).\n\n";
@@ -359,6 +360,7 @@ sub decryptB {
   my @starbase_designs;
   my @objects;
   my @scores;
+  my @messages;  # Block 40 (player messages)
 
   # Block 16 buffering: hold the raw data until we see the second waypoint,
   # then convert to block 17 with correct dirLong.  $pending_fleet holds the
@@ -545,6 +547,8 @@ sub decryptB {
             $p2_own_designs{$slot} = [@decryptedData];
           }
         }
+      } elsif ($typeId == 40) {  # MessageBlock (player message) - kept as-is, merged after P1's
+        push @messages, [ $typeId, 0, 0, [@block[0..1]], [@decryptedData], $padding ];
       } elsif ($typeId == 43) {  # ObjectBlock
         # Parse object ID from first 2 bytes
 #         my $idFull = ($decryptedData[0] & 0xFF) | (($decryptedData[1] & 0xFF) << 8);
@@ -590,6 +594,7 @@ sub decryptB {
     starbase_designs => \@starbase_designs,
     scores           => \@scores,
     objects          => \@objects,
+    messages         => \@messages,
     file_player      => $Player,
     turn             => $turn,
   };
@@ -827,9 +832,36 @@ sub merge_and_write {
   }
 
   # 6. For .M files: Messages (Block 12, 40) - P1 only
+#   if (!$is_history) {
+#     for my $rec (@{$p1->{messages}}) { 
+#       encryptAndPush(\@outBytes, $rec, \$seedX, \$seedY); 
+#     }
+#   }
+  # 6. For .M files: Messages (Block 12, 40) - P1's, then P2's player messages (Block 40)
+  # Stars! reads all Block 12s then all Block 40s in a row (msg.c ReadPlayerMessages),
+  # with no count stored anywhere, so P2's Block 40s go right after P1's.
+  # A .m holds messages to Everyone not sent by that player, plus those sent to that player
+  # (msg.c WritePlayerMessages), so skip P2's copies of messages P1 sent, and duplicates.
+  # A multi-year file has Block 12s and 40s for each year, and Stars! keeps them all
+  # (file.c LNextTurn never resets messages). The merged file is one year, where Stars!
+  # stops reading messages at the first block out of 12-then-40 order, so write
+  # every Block 12 first, then every Block 40.
   if (!$is_history) {
-    for my $rec (@{$p1->{messages}}) { 
-      encryptAndPush(\@outBytes, $rec, \$seedX, \$seedY); 
+    my %seen_msg;
+    for my $rec (grep { $_->[0] == 12 } @{$p1->{messages}}) {
+      encryptAndPush(\@outBytes, $rec, \$seedX, \$seedY);
+    }
+    for my $rec (grep { $_->[0] == 40 } @{$p1->{messages}}) {
+      $seen_msg{ join(',', @{$rec->[4]}[4 .. $#{$rec->[4]}]) } = 1;
+      encryptAndPush(\@outBytes, $rec, \$seedX, \$seedY);
+    }
+    for my $rec (@{$p2->{messages}}) {
+      my @d = @{$rec->[4]};
+      my $iPlrFrom = ($d[4] & 0xFF) | (($d[5] & 0xFF) << 8);
+      next if $iPlrFrom == $Player;                   # P1 sent it
+      next if $seen_msg{ join(',', @d[4 .. $#d]) }++;  # already in P1's file
+      print "  merge: adding P2 message from player $iPlrFrom\n" if $debug;
+      encryptAndPush(\@outBytes, $rec, \$seedX, \$seedY);
     }
   }
   
