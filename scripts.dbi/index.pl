@@ -144,7 +144,7 @@ if ($in{'cp'} eq 'login_page') { &login_page;
 } elsif ($in{'cp'} eq 'intel') { &show_html("$Dir_WWWRoot/THIntel.htm"); 
 } elsif ($in{'cp'} eq 'library') { &show_html("$Dir_WWWRoot/THLibrary.htm"); 
 } elsif ($in{'cp'} eq 'turngeneration') { &show_html("$Dir_WWWRoot/THTurnGeneration.htm"); 
-} elsif ($in{'cp'} eq 'downloads') { &show_html("$Dir_WWWRoot/THDownloads.htm"); 
+} elsif ($in{'cp'} eq 'downloads' && $id) { &show_html("$Dir_WWWRoot/THDownloads.htm"); 
 } elsif ($in{'cp'} eq 'gamedefaults') { &show_html("$Dir_WWWRoot/THDefault.htm"); 
 } elsif ($in{'cp'} eq 'othersites') { &show_html("$Dir_WWWRoot/THOtherSites.htm"); 
 } elsif ($in{'cp'} eq 'recentchanges') { &show_html("$Dir_WWWRoot/THRecentChanges.htm"); 
