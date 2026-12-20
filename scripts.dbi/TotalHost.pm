@@ -822,8 +822,8 @@ print qq|<a href="$WWW_Scripts/index.pl?lp=home&cp=features">Features</a>\n|;
 print qq|<a href="$WWW_Scripts/index.pl?lp=home&cp=faq">FAQ</a>\n|;
 print qq|<a href="$WWW_Scripts/index.pl?lp=home&cp=orderofevents">Order of Events</a>\n|;
 print qq|<a href="$WWW_Scripts/index.pl?lp=home&cp=tips">Tips</a>\n|;
+if ($session->param("userid")) { print qq|<a href="$WWW_Scripts/index.pl?lp=home&cp=downloads">Downloads</a>\n|; }
 print qq|</div>\n|;
-
 
 print <<eof;
 <script type="text/javascript">

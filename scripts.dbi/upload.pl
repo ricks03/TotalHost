@@ -261,7 +261,7 @@ sub ValidateFileUpload {
               if (-f $Race_Destination) { unlink $Race_Destination; }
               }
     					&DB_Close($db);
-							return 1; 
+							return ($err =~ /Uploaded/) ? 1 : 0; # return valid if the file uplaoded, not if it didn't 
 						} else { 
 							$err .= "RaceFile $File failed to move/upload\n"; 
 							&LogOut(0,"ValidateFileUpload: Race file $File_Loc failed to move to $Race_Destination for $userlogin: $err", $ErrorLog);

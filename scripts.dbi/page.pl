@@ -253,8 +253,9 @@ if ($in{'lp'} eq 'profile') {
   if (!($userlogin)) { $menu_left{'1Log In'} = "$WWW_Scripts/index.pl?cp=login_page"; }
   if (!($userlogin)) { $menu_left{'2Sign Up'} = "$WWW_Scripts/index.pl?cp=create"; }
   $menu_left{'3Reset Password'} = "$WWW_Scripts/index.pl?cp=reset_user";
-  $menu_left{'4Logout'} = "$WWW_Scripts/index.pl?cp=logout";
-  $menu_left{'5Erase'} = "$WWW_Scripts/index.pl?cp=logoutfull";
+  #$menu_left{'4Logout'} = "$WWW_Scripts/index.pl?cp=logout";
+  #$menu_left{'5Erase'} = "$WWW_Scripts/index.pl?cp=logoutfull";
+  $menu_left{'4Logout'} = "$WWW_Scripts/account.pl?action=logout";
 }
 
 &html_left(\%menu_left);
@@ -5073,17 +5074,17 @@ sub display_warning {
   my @warnings;
   if ($warning) {
 #    print "<font color=red><ul>\n";
-    print "<font color=red>\n";
     #@warnings = split (',',$warning);
     @warnings = split (/[,\n]+/, $warning);
     foreach my $warned (@warnings) {
       # status comes from the URL, so never print it as HTML
       $warned =~ s/&/&amp;/g; $warned =~ s/</&lt;/g; $warned =~ s/>/&gt;/g; $warned =~ s/"/&quot;/g;
-#      print "<li>$warned</li>\n";
-      print "<P>$warned</P>\n";
+      # Successful uploads print plain; everything else in red
+      if ($warned =~ /uploaded\.?\s*$/i) { print "<P>$warned</P>\n"; }
+      else { print "<P><font color=red>$warned</font></P>\n"; }
     } 
 #    print "</ul></font>\n";
-    print "</font>\n";
+#    print "</font>\n";
   } else {
     print "<P><font color=red>Warning: Using the browser Page Refresh/Reload will repeat the last Action.</font></P>\n";
   }

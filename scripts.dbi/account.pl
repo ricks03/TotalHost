@@ -72,7 +72,6 @@ if ($in{'action'} eq 'add_user' || $in{'action'} eq 'activate_user' ) {
 				"1About Us"			=> "$WWW_Scripts/index.pl?lp=home&cp=aboutus",
 				"2FAQ"				=> "$WWW_Scripts/index.pl?lp=home&cp=faq",
 				"3Strategy Guide"	=> "/Strategy/ssg.htm",
-				"4Downloads"		=> "$WWW_Scripts/index.pl?lp=home&cp=downloads",
 				"3Order of Events"	=> "$WWW_Scripts/index.pl?lp=home&cp=orderofevents",
 				"3Game Defaults"	=> "$WWW_Scripts/index.pl?lp=home&cp=gamedefaults",
 				"5Other Sites"	=> "$WWW_Scripts/index.pl?lp=home&cp=othersites",
@@ -91,7 +90,7 @@ if ($in{'action'} eq 'add_user' || $in{'action'} eq 'activate_user' ) {
 %menu_left = 	(
  				"1Log In" 			=> "$WWW_Scripts/index.pl?cp=login_page",
  				"2Sign Up" 			=> "$WWW_Scripts/index.pl?cp=create",
- 				"4Logout" 			=> "$WWW_Scripts/index.pl?cp=logout",
+ 				"4Logout"       => "$WWW_Scripts/account.pl?action=logout",
  				);
 # 				"5Erase" 			=> "$WWW_Scripts/index.pl?cp=logoutfull"
 }

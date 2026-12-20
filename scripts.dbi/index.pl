@@ -86,8 +86,9 @@ print "<P>\n";
 if ($id ) {
   %menu_left = 	(
 				"0About Us"			=> "$WWW_Scripts/index.pl?lp=home&cp=aboutus",
- 				"1Features" 			=> "$WWW_Scripts/index.pl?cp=features",
+ 				"1Features" 		=> "$WWW_Scripts/index.pl?cp=features",
 				"2TH FAQ"				=> "$WWW_Scripts/index.pl?lp=home&cp=faq",
+        "4Downloads"    => "$WWW_Scripts/index.pl?lp=home&cp=downloads",
 				"6Strategy Library"	=> "$WWW_Scripts/index.pl?lp=home&cp=library",
 				"8Other Sites"	=> "$WWW_Scripts/index.pl?lp=home&cp=othersites",
 				"9Recent Changes"	=> "$WWW_Scripts/index.pl?lp=home&cp=recentchanges"
@@ -97,7 +98,7 @@ if ($id ) {
 } elsif ($in{'lp'} eq 'home') {
   %menu_left = 	(
 				"0About Us"			=> "$WWW_Scripts/index.pl?lp=home&cp=aboutus",
- 				"1Features" 			=> "$WWW_Scripts/index.pl?lp=home&cp=features",
+ 				"1Features" 		=> "$WWW_Scripts/index.pl?lp=home&cp=features",
 				"2TH FAQ"				=> "$WWW_Scripts/index.pl?lp=home&cp=faq",
 				"6Strategy Library"	=> "$WWW_Scripts/index.pl?lp=home&cp=library",
 				"7Other Sites"	=> "$WWW_Scripts/index.pl?lp=home&cp=othersites",
