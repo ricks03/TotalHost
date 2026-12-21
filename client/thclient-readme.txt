@@ -65,6 +65,12 @@ Then add one line to Games for each game you play:
                               Only needed for StarsExe features (section 5).
   Upload => 0                 download turns for this player but never
                               upload them.
+  Merged => 1                 team games only: download the merged turn,
+                              which includes your teammates' planets,
+                              fleets, designs and messages. Saved as the
+                              normal .mN file. If there is no merged turn
+                              yet, the normal one is downloaded instead.
+                              
 
 If you play more than one race in the same game, add one line per race,
 with the same GameFile and Dir and different Player numbers.

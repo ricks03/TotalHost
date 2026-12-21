@@ -137,7 +137,8 @@ sub file_year {
 
 # Download one file through download.pl into $Dir, replacing any existing copy
 sub download_file {
-  my ($file, $Dir) = @_;
+  my ($file, $Dir, $saveas) = @_;
+  $saveas //= $file;  # local name; a merged turn is saved under the normal .mN name
   my $res = auth_request(HTTP::Request->new(GET => "$Config{Server}/scripts/download.pl?file=$file"));
   # download.pl sends files as application/x-download; anything else is its HTML error page
   unless ($res->is_success && $res->content_type eq 'application/x-download') {
@@ -147,19 +148,19 @@ sub download_file {
     return 0;
   }
   # Write to a temp file first so Stars! never sees a partial file
-  my $target = "$Dir/$file";
+  my $target = "$Dir/$saveas";
   open(my $fh, '>:raw', "$target.tmp") or do { note("Cannot write $target.tmp: $!"); return 0; };
   print $fh $res->content;
   close($fh);
   my $Backup = "$Dir/backup";
   make_path($Backup) unless -d $Backup;
   # Keep the previous turn as backup/GameFile.mN.YEAR
-  if ($file =~ /\.m\d+$/i && -f $target) {
+   if ($saveas =~ /\.m\d+$/i && -f $target) {
     my $OldYear = file_year($target);
-    rename($target, "$Backup/$file.$OldYear") or note("Cannot back up $target: $!");
+    rename($target, "$Backup/$saveas.$OldYear") or note("Cannot back up $target: $!");
   }
   unless (rename("$target.tmp", $target)) { note("Cannot replace $target: $!"); return 0; }
-  note("Downloaded $file");
+  note("Downloaded $file" . ($saveas ne $file ? " as $saveas" : ''));
   return 1;
 }
 
@@ -212,7 +213,15 @@ sub check_download {
   my $LocalYear = file_year("$Dir/$GameFile.m$Player");
   if ($LocalYear < $ServerYear) {
     note("$GameFile: server is at $ServerYear, local .m$Player is " . ($LocalYear || 'missing'));
-    if (download_file("$GameFile.m$Player", $Dir)) {
+    my $MFile = "$GameFile.m$Player";
+    my $ok = 0;
+    # Team games: Merged => 1 gets the merged turn (teammates' data included), saved as the normal .mN
+    if ($game->{Merged}) {
+      $ok = download_file("$MFile.merged", $Dir, $MFile);
+      note("$GameFile: no merged turn on the server, downloading the normal .m$Player") unless $ok;
+    }
+    $ok ||= download_file($MFile, $Dir);
+    if ($ok) {
       dump_turn($game) if $Config{DumpFiles};
       play_turn($game) if $Config{PlayOnNewTurn};
     }

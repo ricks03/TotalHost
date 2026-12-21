@@ -16,6 +16,7 @@
   # Dir the folder Stars! opens the game from. Optional per entry:
   #   StarsPassword => race password, so Stars! can open the turn for dumps and --play
   #   Upload        => 0 to download only and never upload this player's .x
+  #   Merged        => 1 in a team game, to download the merged turn (with your teammates' data)
   Games         => [
     { GameFile => 'f9606109', Player => 3, Dir => 'C:/Stars/f9606109' },
   ],
