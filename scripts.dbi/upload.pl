@@ -236,6 +236,16 @@ sub ValidateFileUpload {
           }
           #write out the race name to where it is supposed to go.
           $File = lc($File);
+          # Store every race under a random 8.3 name (keeping its .rN extension), so uploads
+          # never collide. 8.3 because 2.6jrc4 is 16-bit and gets the race path through WINE.
+          if ($File =~ /(\.r\d+)$/) {
+            my $ext = $1;
+            my @chars = ('a'..'z', '0'..'9');
+            my $try;
+            do { $try = join('', map { $chars[int(rand(@chars))] } 1..8) . $ext; } while (-f "$racefiledir/$try");
+            $File = $try;
+          }
+
    		    my $Race_Destination = "$racefiledir/$File"; 
    				if (not(-f $Race_Destination)) { #if the file does not already exist
 						if (&Move_Race($File_Loc, $Race_Destination)) { # move the race to its final location
