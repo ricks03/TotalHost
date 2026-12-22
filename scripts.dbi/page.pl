@@ -3217,7 +3217,7 @@ sub update_game {
   # Make sure the game directory exists to put the files in
   if (!-d "$Dir_Games/$in{'GameFile'}") { 
     mkdir "$Dir_Games/$in{'GameFile'}"; 
-    &LogOut(0,"update_game: Creating dir $Dir_Games/$in{'GameFile'}", $ErrorLog); 
+    &LogOut(0,"update_game: Creating dir $Dir_Games/$in{'GameFile'}", $LogFile); 
   }
   
   # Enable/disable List functionality for Fix
