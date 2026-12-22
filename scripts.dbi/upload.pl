@@ -567,7 +567,7 @@ sub ValidateFileUpload {
           next;
         } 
         $extracted_path = $new_file_path;  # Update the path after renaming
-        &LogOut(100,"Renamed $file_name to $GameFile$ext",$ErrorLog); 
+        &LogOut(100,"Renamed $file_name to $GameFile$ext",$LogFile); 
     
         # Run validations using starstat and Check_Magic/Check_Version
         # BUG: this should run against each file?
