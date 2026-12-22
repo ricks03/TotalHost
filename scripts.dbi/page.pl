@@ -3206,7 +3206,7 @@ sub update_game {
 	my $NewsPaper = &checkboxnull($in{'Newspaper'});
   my $newsfile = "$Dir_Games/$in{'GameFile'}/$in{'GameFile'}.news";
   if ($NewsPaper) { # If there's no news file, create one. 
-    if (!(-f $newsfile)) { &create_news($newsfile); }  # Create news file
+    if (!(-f $newsfile)) { mkdir "$Dir_Games/$in{'GameFile'}" unless -d "$Dir_Games/$in{'GameFile'}"; &create_news($newsfile); }  # Create news file (and the game folder, for a new game)
   } else { if (-f $newsfile) { unlink ($newsfile); } # remove news file
   }
   
