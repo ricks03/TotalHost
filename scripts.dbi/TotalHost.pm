@@ -912,9 +912,20 @@ sub SubmitTime{
  	if ($daytime < .0000579) { $answer = int($daytime*86400) . " seconds ago";} # Last 5 seconds
 # 	elsif ($daytime < .04167) { $answer = int($daytime * 1440 ) . " minute(s) ago"; }
   elsif ($daytime < .04167) { $answer = "Recently";}
-	elsif ($daytime < 1) { $answer = int($daytime * 24 ) . " hour(s) ago";}
-	elsif ($daytime >= 1) { $answer = int($daytime) . " day(s) ago";}
-	return $answer;
+# 	elsif ($daytime < 1) { $answer = int($daytime * 24 ) . " hour(s) ago";}
+# 	elsif ($daytime >= 1) { $answer = int($daytime) . " day(s) ago";}
+# 	return $answer;
+# }
+  elsif ($daytime < 1) { $answer = int($daytime * 24 ) . " hour(s) ago";}
+  elsif ($daytime < 31) { $answer = int($daytime) . " day(s) ago";}
+  else {
+    # Older than a month: years, months and days (average lengths, as only the age in days is known)
+    my $d = int($daytime);
+    my $y = int($d / 365.25); $d -= int($y * 365.25);
+    my $m = int($d / 30.44);  $d -= int($m * 30.44);
+    $answer = join(', ', ($y ? "$y year(s)" : ()), ($m ? "$m month(s)" : ()), ($d ? "$d day(s)" : ())) . " ago";
+  }
+  return $answer;
 }
 
 #change nulls to "O"
