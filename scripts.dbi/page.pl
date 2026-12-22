@@ -600,7 +600,9 @@ if ($in{'cp'} eq 'edit_profile') {
       # Making the movie takes minutes, so start it in the background and return at once.
       # flock stops a second click from starting a second copy for the same game.
       my $lock = "$Dir_Games/$in{'GameFile'}/$in{'GameFile'}.movielock";
-      my @cmd = ('/usr/bin/flock', '-n', $lock, $PerlLocation, '-I', $Dir_Scripts, "$Dir_Scripts/movie_starmapper.pl", $in{'GameFile'});
+      # The per-game lock (-n) refuses a second click for the same game; the shared lock makes movies for
+      # different games wait their turn, because two Stars! runs at once under WINE break each other's dumps
+      my @cmd = ('/usr/bin/flock', '-n', $lock, '/usr/bin/flock', "$Dir_Games/movie.lock", $PerlLocation, '-I', $Dir_Scripts, "$Dir_Scripts/movie_starmapper.pl", $in{'GameFile'});
       my $pid = fork();
       if (defined($pid) && $pid == 0) {
         # Child: detach from the web request so Apache does not wait for it

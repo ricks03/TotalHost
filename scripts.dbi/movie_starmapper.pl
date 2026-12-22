@@ -77,6 +77,13 @@ if (!($GameFile)) {
   exit;
 }
 
+# Any die from here on also goes to the TH error log, not only to the movie log
+$SIG{__DIE__} = sub {
+  return if $^S;  # a die inside an eval is handled there
+  &LogOut(0, "movie_starmapper $GameFile: $_[0]", $ErrorLog);
+};
+
+
 # Name of the Game (the prefix for the .xy file)
 my $sourcedir = "$Dir_Games/$GameFile";
 # Where to output the .ini, .pcx, and .bat files
@@ -146,12 +153,18 @@ foreach $dirname (@AllDirs) {
 #   Stars! -dm mygame.m1    <-- Dump the universe definition and exit
 my $GameVersion = &Game_Version($GameFile);
 
+# A year folder without the .m files (e.g. a game that did not start with a normal TH launch)
+# would make Stars! show an error box and hang, so use only the years that have them
+@AllDirs = grep { -f "$destdir/$_/$GameFile.m$numbers[0]" } @AllDirs;
+die "No year folder in $destdir has $GameFile.m$numbers[0]\n" unless @AllDirs;
+my $FirstYear = $AllDirs[0];
+
 my $map;
 #$map = $WINE_executable . ' -dm ' .  "$Dir_WINE\\$WINE_Games\\\\$GameFile\.mov" . "\\\\2400\\\\$GameFile" . '.m' . $numbers[0];
 if ($GameVersion eq '2.6k') {
-  $map = "$Stars26k_executable -dm $destdir/2400/$GameFile.m$numbers[0]";
+  $map = "$Stars26k_executable -dm $destdir/$FirstYear/$GameFile.m$numbers[0]";
 } else {
-  $map = $WINE_executable . ' -dm ' .  "$Dir_WINE\\$WINE_Games\\\\$GameFile\.mov" . "\\\\2400\\\\$GameFile" . '.m' . $numbers[0];
+  $map = $WINE_executable . ' -dm ' .  "$Dir_WINE\\$WINE_Games\\\\$GameFile\.mov" . "\\\\$FirstYear\\\\$GameFile" . '.m' . $numbers[0];
 }
 
 print "DM: $map\n";
@@ -195,6 +208,7 @@ foreach $dirname (@AllDirs) { # Dirname is the year value
     $file1 = "$destdir/$dirname/$GameFile" . '.p' . $number;
     $file2 = "$destdir/$GameFile $dirname" . '.p' . $number;
     #print "pla: $pla\n";
+    unless (-f "$destdir/$dirname/$GameFile.m$number") { print "Skipping $dirname player $number: no .m file\n"; next; }
     unless (-e $file2) {  # If the file is already there, no need to create
       $exit_status = &call_system($pla);
       # and move/rename the file to the format/location for starmapper
