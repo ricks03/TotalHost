@@ -4910,7 +4910,8 @@ sub decryptGameInfo { # from the .xy file
         my @rgvc;
 
         $GameValues[0] = join('', map { chr($_) } @decryptedData[32..63]); # Game Name 
-        $GameValues[0] =~ s/\x00+$//; # remove the null bytes from the game name
+        #$GameValues[0] =~ s/\x00+$//; # remove the null bytes from the game name
+        $GameValues[0] =~ s/\x00.*$//s; # the name ends at the first null; Stars! leaves older text after it
         $mdSize = &read16(\@decryptedData, 4); 
         $mdDensity = &read16(\@decryptedData, 6);
         $mdStartDest = &read16(\@decryptedData, 12); 
