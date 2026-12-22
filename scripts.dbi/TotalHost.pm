@@ -2154,26 +2154,59 @@ sub graph_score {
 
     push @data, \@pscore; # adds each player score array to the data array
   }
+#   my $graph = new GD::Graph::lines( );
+#   $graph->set(
+#           title             => "$GameFile",
+  # The movie's player colours (movie_starmapper.pl, Starmapper [colors] player01-16), so each player has the
+  # same colour in the score graph as in the movie. %score is keyed by the 0-based player number.
+  my @PlayerColors = ('#C0C0C0', '#0000FF', '#FF8C00', '#FF0000', '#00FFFF', '#00FF00', '#FFFF00', '#FFFFFF',
+                      '#0000AF', '#008080', '#800080', '#EE82EE', '#FF00FF', '#00E1E1', '#D8BFD8', '#00C3C3');
+  my @dclrs = map { $PlayerColors[$_ % 16] } sort { $a <=> $b } keys %score;
   my $graph = new GD::Graph::lines( );
-  $graph->set(
-          title             => "$GameFile",
-          x_label           => 'Year',
-          y_label           => 'Resources',
-          y_max_value       => $highscore,
-          x_tick_number     => 'auto',
-          y_tick_number     => 10,
-          x_all_ticks       => 1,
-          y_all_ticks       => 0,
-          y_label_skip      => 3,
-          y_number_format   => '%d',
-          transparent       => 0,
-          bgclr             => 'white',
-      );
+#   $graph->set(
+#           title             => "$GameFile",
+#           x_label           => 'Year',
+#           y_label           => 'Resources',
+#           y_max_value       => $highscore,
+#           x_tick_number     => 'auto',
+#           y_tick_number     => 10,
+#           x_all_ticks       => 1,
+#           y_all_ticks       => 0,
+#           y_label_skip      => 3,
+#           y_number_format   => '%d',
+#           transparent       => 0,
+#           bgclr             => 'white',
+#       );
 
-  $graph->set_legend_font(GD::gdFontTiny);
+  $graph->set(
+    title             => "$GameFile",
+    x_label           => 'Year',   
+    y_label           => 'Resources',
+    y_max_value       => $highscore,
+    x_tick_number     => 'auto',
+    y_tick_number     => 10,
+    x_all_ticks       => 1,
+    y_label_skip      => 3,
+    y_number_format   => '%d',
+    transparent       => 0,
+    # Black, like the movie: player 1 is grey and player 8 is white
+    bgclr             => 'black',
+    fgclr             => 'white',
+    textclr           => 'white',
+    labelclr          => 'white',
+    axislabelclr      => 'white',
+    legendclr         => 'white',
+    dclrs             => \@dclrs,
+  );
+
+
+  #$graph->set_legend_font(GD::gdFontTiny);
+  $graph->set_legend_font(GD::gdTinyFont);
   $graph->set_legend(@singularRaceNames);
 
   my $gd = $graph->plot( \@data );
+  # No graph if GD::Graph cannot draw one (e.g. a game with no year folders or no scores yet)
+  unless ($gd) { &LogOut(0, "graph_score: Cannot plot $GameFile: " . $graph->error, $ErrorLog); return; }
   #open OUT, ">$graphPath" or die "Couldn't open for output: $!";
   unless (open(OUT, ">$graphPath")) { &LogOut(0, "graph_score: Cannot write $graphPath: $!", $ErrorLog); return; }
   binmode(OUT);
