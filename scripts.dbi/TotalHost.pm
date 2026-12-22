@@ -920,9 +920,10 @@ sub SubmitTime{
   elsif ($daytime < 31) { $answer = int($daytime) . " day(s) ago";}
   else {
     # Older than a month: years, months and days (average lengths, as only the age in days is known)
-    my $d = int($daytime);
-    my $y = int($d / 365.25); $d -= int($y * 365.25);
-    my $m = int($d / 30.44);  $d -= int($m * 30.44);
+    my $d = $daytime;
+    my $y = int($d / 365.25);  $d -= $y * 365.25;
+    my $m = int($d / 30.4375); $d -= $m * 30.4375;   # 30.4375 = 365.25 / 12
+    $d = int($d);
     $answer = join(', ', ($y ? "$y year(s)" : ()), ($m ? "$m month(s)" : ()), ($d ? "$d day(s)" : ())) . " ago";
   }
   return $answer;
