@@ -3763,55 +3763,52 @@ sub read_game {
     $sth->finish();
   }
 	&DB_Close($db);
-	my @Values = ();
-	if     ($GameValues{'GameType'} == 1) { push(@Values, "Daily Turn Gen, $GameValues{'DailyTime'}:00"); }
-	elsif ( $GameValues{'GameType'} == 2) { 
+  my @Values = ();  # each entry is [ text, Notes file name ]
+  if     ($GameValues{'GameType'} == 1) { push(@Values, ["Daily Turn Gen, $GameValues{'DailyTime'}:00", 'Daily']); }
+  elsif ( $GameValues{'GameType'} == 2) {
     # need to handle for the minutes interval
     my $hourly_result;
-     if ($GameValues{'HourlyTime'} < 1) { $hourly_result =  int(($GameValues{'HourlyTime'} * 60)) . " minutes"; } # int for 10 minute 1.67
-    else { 
-      #if ($hourly_result == 1) { $hourly_result =  $GameValues{'HourlyTime'} . ' hour'; }
+    if ($GameValues{'HourlyTime'} < 1) { $hourly_result =  int(($GameValues{'HourlyTime'} * 60)) . " minutes"; } # int for 10 minute 1.67
+    else {
       if ($GameValues{'HourlyTime'} == 1) { $hourly_result =  $GameValues{'HourlyTime'} . ' hour'; }
-      else { $hourly_result =  $GameValues{'HourlyTime'} . ' hours';} 
+      else { $hourly_result =  $GameValues{'HourlyTime'} . ' hours';}
     }
-    push(@Values, "Hourly Turn Gen, $hourly_result");
+    push(@Values, ["Hourly Turn Gen, $hourly_result", 'Hourly']);
   }
-	elsif ( $GameValues{'GameType'} == 3) { push(@Values, "Turns as Required (Manual)"); }
-#	elsif ( $GameValues{'GameType'} == 4) { push(@Values, "Turns Gen Only when All Turns are In"); }
-	else { push(@Values, "Unknown Turn Gen"); }	
-	if (&checkbox($GameValues{'ForceGen'})) { 
-		my $str = "ForceGen $GameValues{'ForceGenTurns'} Turns at a Time $GameValues{'ForceGenTimes'} Time(s)";
-		push (@Values, "$str");
-	}
-	if ($GameValues{'HostMod'}) { push (@Values, "Host can Modify Game Settings"); }
-	if ($GameValues{'AsAvailable'}) { push (@Values, "Generate if All Turns are In"); }
-	if ($GameValues{'OnlyIfAvailable'}) { push (@Values, "Generate ONLY if All Turns Are In"); }
-	if ($GameValues{'HostForce'}) { push (@Values, "Host can Force Generate"); }
-	if ($GameValues{'NoDuplicates'}) { push (@Values, "No Duplicate Players"); }
-	if ($GameValues{'GameRestore'}) { push (@Values, "Host can Restore Turns from Backup"); }
-	if ($GameValues{'AnonPlayer'}) { push (@Values, "Anonymous Players"); }
-	if ($GameValues{'GamePause'}) { push (@Values, "Players can Pause Game"); }
-	if ($GameValues{'GameDelay'}) { push (@Values, "Players can Delay up to $GameValues{'NumDelay'} Times, Reset Min. $GameValues{'MinDelay'}"); }
-	if ($GameValues{'ObserveHoliday'}) { push (@Values, "Observe Holidays"); }
-	if ($GameValues{'NewsPaper'}) { push (@Values, "Galactic News"); }
-	if ($GameValues{'SharedM'}) { push (@Values, "Shared M Files"); }
-	if ($GameValues{'HostAccess'}) { push (@Values, "Host Access"); }
-	if ($GameValues{'PublicMessages'}) { push (@Values, "Public Messages"); }
-	if ($GameValues{'Teams'}) { push (@Values, "Team Game"); }
-	if ($GameValues{'AutoInactive'}) { push (@Values, "AutoIdle after $GameValues{'AutoInactive'} turns missed"); }
-	if ($GameValues{'MaxPlayers'}) { push (@Values, "Max $GameValues{'MaxPlayers'} players allowed to join"); }
-  if ($GameValues{'Exploit'})  { push (@Values, "Exploit Detection"); }
-  if ($GameValues{'Sanitize'}) { push (@Values, "File Sanitization"); }
-	my $c = 0;
-	my $col = 4;
-	print "<P><B>TotalHost Settings:</B>\n";
-	print qq|<table border=1 width=100% style="font-size:0.8em;">|;
-	print qq|<tr>|;
-	foreach my $key (@Values) { 
-		print "<td>$key</td>"; $c++;
-		if ($c/$col == int($c/$col)) { print qq|</tr><tr>|; }
-	}
-  
+  elsif ( $GameValues{'GameType'} == 3) { push(@Values, ["Turns as Required (Manual)", 'AsRequired']); }
+  else { push(@Values, ["Unknown Turn Gen", 'blank']); }
+  if (&checkbox($GameValues{'ForceGen'})) {
+    push (@Values, ["ForceGen $GameValues{'ForceGenTurns'} Turns at a Time $GameValues{'ForceGenTimes'} Time(s)", 'EnableForceGen']);
+  }
+  if ($GameValues{'HostMod'}) { push (@Values, ["Host can Modify Game Settings", 'HostMod']); }
+  if ($GameValues{'AsAvailable'}) { push (@Values, ["Generate if All Turns are In", 'AsAvailable']); }
+  if ($GameValues{'OnlyIfAvailable'}) { push (@Values, ["Generate ONLY if All Turns Are In", 'OnlyIfAvailable']); }
+  if ($GameValues{'HostForce'}) { push (@Values, ["Host can Force Generate", 'HostForceGen']); }
+  if ($GameValues{'NoDuplicates'}) { push (@Values, ["No Duplicate Players", 'NoDuplicates']); }
+  if ($GameValues{'GameRestore'}) { push (@Values, ["Host can Restore Turns from Backup", 'GameRestore']); }
+  if ($GameValues{'AnonPlayer'}) { push (@Values, ["Anonymous Players", 'AnonPlayer']); }
+  if ($GameValues{'GamePause'}) { push (@Values, ["Players can Pause Game", 'GamePause']); }
+  if ($GameValues{'GameDelay'}) { push (@Values, ["Players can Delay up to $GameValues{'NumDelay'} Times, Reset Min. $GameValues{'MinDelay'}", 'GameDelay']); }
+  if ($GameValues{'ObserveHoliday'}) { push (@Values, ["Observe Holidays", 'ObserveHoliday']); }
+  if ($GameValues{'NewsPaper'}) { push (@Values, ["Galactic News", 'NewsPaper']); }
+  if ($GameValues{'SharedM'}) { push (@Values, ["Shared M Files", 'SharedM']); }
+  if ($GameValues{'HostAccess'}) { push (@Values, ["Host Access", 'HostAccess']); }
+  if ($GameValues{'PublicMessages'}) { push (@Values, ["Public Messages", 'PublicMessages']); }
+  if ($GameValues{'Teams'}) { push (@Values, ["Team Game", 'Teams']); }
+  if ($GameValues{'AutoInactive'}) { push (@Values, ["AutoIdle after $GameValues{'AutoInactive'} turns missed", 'AutoInactive']); }
+  if ($GameValues{'MaxPlayers'}) { push (@Values, ["Max $GameValues{'MaxPlayers'} players allowed to join", 'MaxPlayers']); }
+  if ($GameValues{'Exploit'})  { push (@Values, ["Exploit Detection", 'Exploit']); }
+  if ($GameValues{'Sanitize'}) { push (@Values, ["File Sanitization", 'Sanitize']); }
+  my $c = 0;
+  my $col = 4;
+  print "<P><B>TotalHost Settings:</B>\n";
+  print qq|<table border=1 width=100% style="font-size:0.8em;">|;
+  print qq|<tr>|;
+  foreach my $v (@Values) {
+          my ($text, $note) = @$v;
+          print qq|<td style="cursor:help;" | . &button_help($note) . qq|>$text</td>|; $c++;
+          if ($c/$col == int($c/$col)) { print qq|</tr><tr>|; }
+  }  
 	print qq|</tr></table>\n|;
   
 # 	211028 return @Values;
