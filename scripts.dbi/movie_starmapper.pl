@@ -139,6 +139,12 @@ foreach $dirname (@AllDirs) {
       # Remove the password
       &StarsPWD($MFile);  # BUG: as StarsPWD by default creates .blank files...    And we can't call nonextant StarsPWD
     }
+    # Remove the .x files from the movie copy. Stars! replays a player's .x orders when it opens their .m file,
+    # and an order it cannot replay stops it at a "Player log file appears to be corrupt" box that no one can
+    # close (Stars! file.c:1322-1329, log.c:1051). The movie needs only the start-of-year state in the .m file.
+    if ($filename =~ /^[\w.-]+\.[Xx]\d{1,2}$/) {
+      unlink("$destdir/$dirname/$filename") or print "\tCannot remove $destdir/$dirname/$filename: $!\n";
+    }
   }
   closedir(DIR);
   print "\n";
