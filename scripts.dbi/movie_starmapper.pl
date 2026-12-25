@@ -52,6 +52,7 @@ use File::Path 'rmtree';
 do 'config.pl';
 use TotalHost;
 use StarsBlock;
+$| = 1; # Unbuffered STDOUT, so the log is complete even if the process is killed
 
 # # Location of Stars! EXE (see config.pl)
 # my $executable= 'D:\TH\Stars!\stars26j\stars.exe';
@@ -298,7 +299,8 @@ if (-f $MapOutFile) {
   # Create an animated gif from the Starmapper .PCX files.
   # my $imagemagick = 'C:\Program Files\ImageMagick-6.8.3-Q16\convert';
   #print IMGFILE "\"" . $imagemagick . "\"" . " -loop 1 -delay 100 " . " \"$destdir\\$GameFile *.PCX\" $moviePath" . '\\movie_' . "$GameFile.gif\n";
-  print IMGFILE $imagemagick . " -loop 1 -delay 100 " . " \"$destdir/$GameFile *.pcx\" $moviePath" . "/$GameFile.gif\n";
+  #print IMGFILE $imagemagick . " -loop 1 -delay 100 " . " \"$destdir/$GameFile *.pcx\" $moviePath" . "/$GameFile.gif\n";
+  print IMGFILE $imagemagick . " -limit memory 150MiB -limit map 300MiB -loop 1 -delay 100 " . " \"$destdir/$GameFile *.pcx\" $moviePath" . "/$GameFile.gif\n";
   close IMGFILE;
   chmod 0770, $ImgOutFile;
   $exit_status = &call_system($ImgOutFile);  # Run imagemagic (requires successful starmapper)
