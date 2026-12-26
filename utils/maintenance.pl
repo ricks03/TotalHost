@@ -88,14 +88,13 @@ compare_folders($gameusersgames_ref, $games_folders_ref, $Dir_Games);
 print "\n";
 
 # Compare the GameUsers Race Files themselves between the DB and file system
-print "Game Users Race Files Compare ($DB_NAME, $Dir_Races):\n";
+print "GameUsers Race Files Compare ($DB_NAME, $Dir_Races):\n";
 #$sql = qq|SELECT RaceFile FROM Races;|;
 $sql = qq|SELECT GameUsers.RaceFile FROM GameUsers INNER JOIN Games ON Games.GameFile = GameUsers.GameFile WHERE Games.GameStatus IN (7, 0);|;
 $gameusersrace_ref = get_db($sql); # This is files not folders
 $race_files_ref = get_fs_files("$Dir_Races");
 compare_files($gameusersrace_ref, $race_files_ref, $Dir_Races);
 print "\n";
-
 
 # Only need for finished games
 $sql = qq|SELECT GameFile FROM Games WHERE GameStatus=9;|;
