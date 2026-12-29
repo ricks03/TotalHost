@@ -1804,7 +1804,7 @@ sub show_game {
     				  # Join the game
   				    print qq|</SELECT>\n|;
   				    print qq|<BUTTON $user_style type="submit" name="cp" value="Join Game" | . &button_help("JoinGame") . qq|>Join Game</BUTTON>\n|;
-            } else { print "<h3><font color=red>You cannot join a game without a Stars! $GameValues{'GameVersion'} race in your Profile. Would you like to <a href=\"/scripts/page.pl?lp=profile_race&cp=upload_race&rp=my_races\">upload one</a>?</font></h3>\n"; } 
+            } else { print "<h3><font color=red>You cannot join this game without a Stars! $GameValues{'GameVersion'} race in your Profile. Would you like to <a href=\"/scripts/page.pl?lp=profile_race&cp=upload_race&rp=my_races\">upload one</a>?</font></h3>\n"; } 
     			} 
           print "$formSuffix\n";
     		} else { print "<P>You can sign up only once. Host did not permit duplicate players.\n"; }
