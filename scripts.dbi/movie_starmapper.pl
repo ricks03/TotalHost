@@ -162,16 +162,30 @@ my $GameVersion = &Game_Version($GameFile);
 
 # A year folder without the .m files (e.g. a game that did not start with a normal TH launch)
 # would make Stars! show an error box and hang, so use only the years that have them
-@AllDirs = grep { -f "$destdir/$_/$GameFile.m$numbers[0]" } @AllDirs;
-die "No year folder in $destdir has $GameFile.m$numbers[0]\n" unless @AllDirs;
+# @AllDirs = grep { -f "$destdir/$_/$GameFile.m$numbers[0]" } @AllDirs;
+# die "No year folder in $destdir has $GameFile.m$numbers[0]\n" unless @AllDirs;
+# my $FirstYear = $AllDirs[0];
+
+# A year folder without the .m files (e.g. a game that did not start with a normal TH launch)
+# would make Stars! show an error box and hang, so use only the years that have any player's
+# .m. An imported game may have only one player's files, and that player need not be player 1.
+@AllDirs = grep { my $d = $_; grep { -f "$destdir/$d/$GameFile.m$_" } @numbers } @AllDirs;
+die "No year folder in $destdir has an .m file\n" unless @AllDirs;
 my $FirstYear = $AllDirs[0];
+# The universe map can be dumped from any player's .m: use the first player with one in the first year
+my ($MapPlayer) = grep { -f "$destdir/$FirstYear/$GameFile.m$_" } @numbers;
 
 my $map;
 #$map = $WINE_executable . ' -dm ' .  "$Dir_WINE\\$WINE_Games\\\\$GameFile\.mov" . "\\\\2400\\\\$GameFile" . '.m' . $numbers[0];
+# if ($GameVersion eq '2.6k') {
+#   $map = "$Stars26k_executable -dm $destdir/$FirstYear/$GameFile.m$numbers[0]";
+# } else {
+#   $map = $WINE_executable . ' -dm ' .  "$Dir_WINE\\$WINE_Games\\\\$GameFile\.mov" . "\\\\$FirstYear\\\\$GameFile" . '.m' . $numbers[0];
+# }
 if ($GameVersion eq '2.6k') {
-  $map = "$Stars26k_executable -dm $destdir/$FirstYear/$GameFile.m$numbers[0]";
+  $map = "$Stars26k_executable -dm $destdir/$FirstYear/$GameFile.m$MapPlayer";
 } else {
-  $map = $WINE_executable . ' -dm ' .  "$Dir_WINE\\$WINE_Games\\\\$GameFile\.mov" . "\\\\$FirstYear\\\\$GameFile" . '.m' . $numbers[0];
+  $map = $WINE_executable . ' -dm ' .  "$Dir_WINE\\$WINE_Games\\\\$GameFile\.mov" . "\\\\$FirstYear\\\\$GameFile" . '.m' . $MapPlayer;
 }
 
 print "DM: $map\n";
@@ -284,7 +298,10 @@ $MapOutFile = $destdir . '/' . 'Starmapper_' . $GameFile . '.sh';
 #open (MAPFILE, ">$MapOutFile");
 open (MAPFILE, '>', $MapOutFile) or die "Cannot write $MapOutFile: $!\n";
 my $mapfile = $starmapper . " $GameFile";
-foreach $number (@numbers) { $mapfile .= " $number"; }
+# foreach $number (@numbers) { $mapfile .= " $number"; }
+# Only the players with at least one planet dump: an imported game may have only one player's files
+my @mapped = grep { my $n = $_; grep { -f "$destdir/$GameFile $_.p$n" } @AllDirs } @numbers;
+foreach $number (@mapped) { $mapfile .= " $number"; }
 print MAPFILE $mapfile . "\n";
 close MAPFILE;
 chmod 0770, $MapOutFile;

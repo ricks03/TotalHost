@@ -2202,7 +2202,10 @@ sub graph_score {
 
   #$graph->set_legend_font(GD::gdFontTiny);
   $graph->set_legend_font(GD::gdTinyFont);
-  $graph->set_legend(@singularRaceNames);
+  #$graph->set_legend(@singularRaceNames);
+  # One legend name per plotted line, in the same order as the lines and their colours (%score is keyed
+  # by the 0-based player number). A game imported from one player's files has only that player's line.
+  $graph->set_legend(map { $singularRaceNames[$_] } sort { $a <=> $b } keys %score);
 
   my $gd = $graph->plot( \@data );
   # No graph if GD::Graph cannot draw one (e.g. a game with no year folders or no scores yet)
