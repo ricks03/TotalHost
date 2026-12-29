@@ -1432,8 +1432,10 @@ sub show_game {
       }	else { print "<br>No turns have been generated yet.\n"; }
     } 
     
-    my $dtnow = DateTime->from_epoch(epoch => time(), time_zone => $timezone);
-    print "<br>Now: " . $dtnow->strftime('%a %Y-%m-%d %H:%M:%S %Z');
+    unless ($GameValues{'GameStatus'} == 9) {
+      my $dtnow = DateTime->from_epoch(epoch => time(), time_zone => $timezone);
+      print "<br>Now: " . $dtnow->strftime('%a %Y-%m-%d %H:%M:%S %Z');
+    }
     
 		# If next turn is undefined(0) AND it's a game in progress somehow, display that the 
 		# next generation will be immediate
